@@ -1,0 +1,25 @@
+# --- QUERY 1: Login (Sign In) ---
+mutation SignIn($email: String!, $password: String!) {
+  signIn(signInData: { email: $email, password: $password }) {
+    token
+    user {
+      id
+      name
+      email
+      telephones {
+        number
+        area_code
+      }
+    }
+  }
+}
+
+# --- QUERY 2: Registro (Sign Up) ---
+mutation SignUp($data: CreateUserInput!) {
+  signUp(createUserData: $data) {
+    id
+    email
+    created_at
+    modified_at
+  }
+}
